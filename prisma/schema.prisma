@@ -1,0 +1,96 @@
+// This is your Prisma schema file
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+model User {
+  id        String   @id @default(uuid())
+  email     String   @unique
+  password  String
+  name      String
+  role      String   @default("admin")
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  blogPosts BlogPost[]
+}
+
+model Appointment {
+  id              String   @id @default(uuid())
+  clientName      String
+  clientEmail     String
+  clientPhone     String
+  date            DateTime
+  duration        Int      // Duration in minutes
+  service         String
+  notes           String?
+  status          String   @default("pending") // pending, confirmed, cancelled, completed
+  paymentStatus   String   @default("pending") // pending, paid, refunded
+  paymentId       String?  // SumUp payment ID
+  amount          Float
+  createdAt       DateTime @default(now())
+  updatedAt       DateTime @updatedAt
+
+  @@index([date])
+  @@index([status])
+}
+
+model BlogPost {
+  id          String   @id @default(uuid())
+  title       String
+  slug        String   @unique
+  excerpt     String
+  content     String
+  coverImage  String?
+  published   Boolean  @default(false)
+  authorId    String
+  author      User     @relation(fields: [authorId], references: [id])
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  @@index([slug])
+  @@index([published])
+}
+
+model Availability {
+  id          String   @id @default(uuid())
+  dayOfWeek   Int      // 0-6 (Sunday to Saturday)
+  startTime   String   // Format: "HH:MM"
+  endTime     String   // Format: "HH:MM"
+  enabled     Boolean  @default(true)
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  @@index([dayOfWeek])
+}
+
+model BlockedDate {
+  id          String   @id @default(uuid())
+  date        DateTime
+  reason      String?
+  createdAt   DateTime @default(now())
+
+  @@index([date])
+}
+
+model Settings {
+  id                    String   @id @default(uuid())
+  therapistName         String
+  therapistTitle        String
+  therapistBio          String
+  therapistImage        String?
+  phone                 String
+  email                 String
+  address               String?
+  sessionDuration       Int      @default(60) // Default session duration in minutes
+  sessionPrice          Float
+  currency              String   @default("EUR")
+  bookingAdvanceHours   Int      @default(24) // How many hours in advance can clients book
+  createdAt             DateTime @default(now())
+  updatedAt             DateTime @updatedAt
+}

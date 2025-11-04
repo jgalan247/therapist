@@ -1,0 +1,14 @@
+[
+  {
+    "id": "542cfd92-508c-4d86-b970-c737aac58b2c",
+    "therapistName": "Dr. Sarah Johnson",
+    "therapistTitle": "Licensed Clinical Psychologist",
+    "therapistBio": "With over 15 years of experience, I specialize in helping individuals navigate through anxiety, depression, relationship issues, and life transitions. My approach combines evidence-based techniques with compassionate, personalized care.",
+    "phone": "+1 (555) 123-4567",
+    "email": "contact@therapy.com",
+    "sessionDuration": 60,
+    "sessionPrice": 120,
+    "currency": "EUR",
+    "bookingAdvanceHours": 24
+  }
+]
